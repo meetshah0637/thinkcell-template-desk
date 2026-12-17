@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Template Project Desk, a concept for think-cell Solution Consulting</title>
+<meta name="description" content="Concept prototype: turn a customer's branding request into a brief, check the finished template against it, and see if it is ready for handover. Not an official think-cell product.">
+<style>
+:root{--bg:#F3F5F9;--surface:#FFF;--ink:#14213D;--muted:#4F5B73;--line:#D9DFEA;--accent:#0F6B63;--accent-soft:#DDF3F0;
+--ok:#14703A;--ok-soft:#E1F4E8;--bad:#B42318;--bad-soft:#FDE8E6;--warn:#8A5300;--warn-soft:#FFF3D6;
+--font:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0B1220;--surface:#121B2E;--ink:#EAF0FF;--muted:#A9B5D0;--line:#26324F;--accent:#4FD1C5;--accent-soft:#12383A;
+--ok:#4ADE80;--ok-soft:#10301F;--bad:#FF8A80;--bad-soft:#3F1714;--warn:#FBBF24;--warn-soft:#3A2D0B;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}h1,h2,h3,p{margin:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 16px 48px}
+.flag{display:inline-block;font-size:12px;font-weight:700;border:1.5px solid var(--warn);color:var(--warn);border-radius:999px;padding:3px 10px;margin-bottom:8px}
+h1{font-size:28px;line-height:1.15;font-weight:800}.lead{color:var(--muted);max-width:66ch;margin-top:6px;font-size:16px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0;padding:0;list-style:none}
+.steps button{width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600}
+.steps button[aria-current="step"]{border-color:var(--accent);background:var(--accent-soft)}
+.steps b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--surface);font-size:13px;margin-right:8px}
+@media (max-width:720px){.steps{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.card h2{font-size:18px;margin-bottom:4px}.sub{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin-top:12px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+label.f{display:block;font-weight:700;font-size:14px}
+label.f span.h{display:block;font-weight:400;color:var(--muted);font-size:13px}
+input[type=text],input[type=number]{width:100%;margin-top:4px;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 10px}
+.sws{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;min-height:22px}
+.sw{width:22px;height:22px;border-radius:6px;border:1px solid var(--line)}
+.checks{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px}
+.checks label{display:flex;gap:6px;align-items:center;font-size:14px}
+.chip{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.chip.ok{background:var(--ok-soft);color:var(--ok)}.chip.bad{background:var(--bad-soft);color:var(--bad)}.chip.warn{background:var(--warn-soft);color:var(--warn)}
+ul.list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+ul.list li{display:flex;gap:10px;align-items:baseline}
+.btn{border:0;border-radius:999px;background:var(--ink);color:var(--surface);font-weight:700;padding:9px 16px}
+.btn.alt{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}.btn.go{background:var(--ok);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.banner{border-radius:12px;padding:12px 14px;font-weight:700;margin-top:12px}
+.banner.ok{background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok)}.banner.bad{background:var(--bad-soft);color:var(--bad);border:1px solid var(--bad)}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0 0;font:inherit;font-size:14px}
+.pair{display:flex;gap:10px;align-items:center;margin-top:6px}
+.pv{border-radius:8px;padding:6px 12px;font-weight:700;border:1px solid var(--line);min-width:84px;text-align:center}
+footer{margin-top:24px;font-size:13px;color:var(--muted)}footer a{color:var(--accent)}footer ul{padding-left:18px;margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="flag">Concept prototype, not an official think-cell product</span>
+  <h1>Template Project Desk</h1>
+  <p class="lead">A customer asks for their branding in think-cell. This desk turns the request into a clear brief, checks the finished template against it, and says whether it is ready to hand over.</p>
+  <ol class="steps" id="steps"></ol>
+  <main id="view"></main>
+  <footer>
+    <b>Where the idea and the checks come from</b>
+    <ul>
+      <li>The job: <a href="https://www.linkedin.com/jobs/view/4502156458/">Working Student Product, think-cell</a> lists turning branding guidelines and source materials into project briefs, and reviewing deliverables for visual consistency before release.</li>
+      <li>How think-cell handles company design: <a href="https://think-cell.com/en/resources/manual/customization">style files</a> and <a href="https://www.think-cell.com/en/resources/manual/deploy-default-style">deploying a default style file with the PowerPoint template</a>.</li>
+      <li>Others already check brand compliance: <a href="https://upslide.net/en/slide-check">UpSlide Slide Check</a>, <a href="https://uservideos.templafy.com/perfect-every-slide-with-check-for">Templafy Check</a>, <a href="https://www.empowersuite.com/en/think-cell-alternative">empower</a>, and <a href="https://support.microsoft.com/powerpoint/copilot/build-templates-that-work-well-with-copilot">Microsoft's template check for Copilot</a>, which reports Pass, Must fix or Suggestion on theme colors and fonts.</li>
+      <li>Contrast rule: <a href="https://www.w3.org/TR/WCAG21/#contrast-minimum">WCAG 2.1 minimum contrast</a>, 4.5 to 1 for normal text.</li>
+      <li>Feedback in public reviews: <a href="https://www.g2.com/products/think-cell/reviews">think-cell on G2</a> and <a href="https://www.capterra.com/p/180388/think-cell/reviews/">on Capterra</a>.</li>
+    </ul>
+    The customer, colors and fonts are made up. In real life the checker would read the template file. Here you type in what you find in it, and the checks are fixed rules, not AI. Concept by Meet Shah.
+  </footer>
+</div>
+<script>
+(function(){
+  var LAYOUTS=['Title','Agenda','Chart','Table','Closing'];
+  var SOURCES=['Brand guideline PDF','Logo files','Example slides'];
+  function BRIEF(){ return {customer:'Northwind Bank', colors:'#0B3D91, #E4572E, #2E933C, #F2A900, #5C6B73, #FFFFFF', heading:'Georgia', body:'Calibri', layouts:{Title:1,Agenda:1,Chart:1,Table:1,Closing:1}, sources:{'Brand guideline PDF':1,'Logo files':0,'Example slides':0}}; }
+  function DELIV(){ return {colors:'#0B3D91, #E4572E, #2E933C, #5C6B73, #FFFFFF, #FF00FF', heading:'Arial', body:'Calibri', bodyText:'#9AA5AB', bodyBg:'#FFFFFF', titleText:'#FFFFFF', titleBg:'#0B3D91', layouts:{Title:1,Agenda:1,Chart:1,Table:1,Closing:0}, sameTheme:false}; }
+  var S={step:1,brief:BRIEF(),del:DELIV()};
+
+  function hexes(t){ var m=String(t).match(/#?[0-9a-fA-F]{6}\b/g)||[], out=[]; m.forEach(function(x){ x=(x[0]==='#'?x:'#'+x).toUpperCase(); if(out.indexOf(x)<0) out.push(x); }); return out; }
+  function lum(hex){ var c=[1,3,5].map(function(i){ var v=parseInt(hex.substr(i,2),16)/255; return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4); }); return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2]; }
+  function ratio(a,b){ var A=lum(a),B=lum(b),hi=Math.max(A,B),lo=Math.min(A,B); return (hi+0.05)/(lo+0.05); }
+  function validHex(t){ var h=hexes(t); return h.length?h[0]:null; }
+
+  function h(tag,attrs,kids){ var el=document.createElement(tag); for(var k in (attrs||{})){ var v=attrs[k]; if(k==='class') el.className=v; else if(k==='text') el.textContent=v; else if(k.slice(0,2)==='on') el.addEventListener(k.slice(2),v); else if(v===true) el.setAttribute(k,''); else if(v!==false&&v!=null) el.setAttribute(k,v); } (kids||[]).forEach(function(c){ if(c==null) return; el.appendChild(typeof c==='string'?document.createTextNode(c):c); }); return el; }
+  function swatches(t){ return h('div',{class:'sws','aria-hidden':'true'}, hexes(t).map(function(x){ return h('span',{class:'sw',style:'background:'+x,title:x}); })); }
+
+  /* text input that keeps focus on re-render */
+  function field(label,hint,obj,key,extra){
+    var inp=h('input',{type:'text',id:'f-'+key+(extra||''),value:obj[key]});
+    inp.addEventListener('input',function(){ obj[key]=inp.value; var p=inp.selectionStart,id=inp.id; render(); var n=document.getElementById(id); if(n){ n.focus(); try{ n.setSelectionRange(p,p); }catch(e){} } });
+    return h('label',{class:'f'},[label,hint?h('span',{class:'h',text:hint}):null,inp]);
+  }
+  function boxes(title,names,map){
+    return h('div',{},[ h('b',{text:title,style:'font-size:14px'}), h('div',{class:'checks'}, names.map(function(n){
+      var c=h('input',{type:'checkbox'}); c.checked=!!map[n]; c.addEventListener('change',function(){ map[n]=c.checked?1:0; render(); });
+      return h('label',{},[c,n]); })) ]);
+  }
+
+  /* brief flags */
+  function briefFlags(b){
+    var f=[], cols=hexes(b.colors);
+    if(!b.sources['Brand guideline PDF']) f.push(['bad','Ask for the brand guideline PDF. Without it, colors and fonts are guesses.']);
+    if(!b.sources['Logo files']) f.push(['warn','Ask for logo files, ideally vector, before building the title and closing layouts.']);
+    if(!b.sources['Example slides']) f.push(['warn','Ask for two or three example slides the customer likes, so the layouts match their taste.']);
+    if(cols.length<6) f.push(['warn','Only '+cols.length+' colors given. Charts with several series need more, so ask for a chart palette.']);
+    if(!String(b.heading).trim()||!String(b.body).trim()) f.push(['bad','Heading and body fonts are needed.']);
+    if(!LAYOUTS.some(function(l){ return b.layouts[l]; })) f.push(['bad','No slide layouts requested.']);
+    return f;
+  }
+  function briefText(b){
+    var want=LAYOUTS.filter(function(l){ return b.layouts[l]; }), have=SOURCES.filter(function(s){ return b.sources[s]; });
+    return 'Project brief: branded think-cell template for '+b.customer+'\n\nColors: '+hexes(b.colors).join(', ')+'\nHeading font: '+b.heading+'. Body font: '+b.body+'.\nLayouts to build: '+want.join(', ')+'.\nReceived from the customer: '+(have.length?have.join(', '):'nothing yet')+'.\n\nOpen points: '+(briefFlags(b).length?briefFlags(b).map(function(x){ return x[1]; }).join(' '):'none.')+'\n\nDone when every check on the quality list passes or is accepted by the customer.';
+  }
+
+  /* deliverable checks */
+  function checks(b,d){
+    var r=[], bc=hexes(b.colors), dc=hexes(d.colors);
+    var miss=bc.filter(function(x){ return dc.indexOf(x)<0; }), extra=dc.filter(function(x){ return bc.indexOf(x)<0; });
+    r.push({k:'Brand colors',s:miss.length?'bad':'ok',t:miss.length?'Missing from the template: '+miss.join(', ')+'.':'All '+bc.length+' brand colors are in the template.'});
+    r.push({k:'Extra colors',s:extra.length?'warn':'ok',t:extra.length?'Not in the brief: '+extra.join(', ')+'. Remove it, or confirm with the customer.':'No colors outside the brief.'});
+    r.push({k:'Heading font',s:String(d.heading).trim().toLowerCase()===String(b.heading).trim().toLowerCase()?'ok':'bad',t:String(d.heading).trim().toLowerCase()===String(b.heading).trim().toLowerCase()?'Matches the brief ('+b.heading+').':'Template uses '+d.heading+', the brief says '+b.heading+'.'});
+    r.push({k:'Body font',s:String(d.body).trim().toLowerCase()===String(b.body).trim().toLowerCase()?'ok':'bad',t:String(d.body).trim().toLowerCase()===String(b.body).trim().toLowerCase()?'Matches the brief ('+b.body+').':'Template uses '+d.body+', the brief says '+b.body+'.'});
+    [['Body text contrast',d.bodyText,d.bodyBg],['Title slide contrast',d.titleText,d.titleBg]].forEach(function(p){
+      var a=validHex(p[1]),c=validHex(p[2]);
+      if(!a||!c){ r.push({k:p[0],s:'bad',t:'Enter two valid colors like #112233.'}); return; }
+      var q=ratio(a,c), ok=q>=4.5;
+      r.push({k:p[0],s:ok?'ok':'bad',t:(ok?'Contrast ':'Contrast only ')+q.toFixed(1)+' to 1 for '+a+' on '+c+(ok?'.':'. Needs at least 4.5 to 1 to be easy to read.')});
+    });
+    var lm=LAYOUTS.filter(function(l){ return b.layouts[l]&&!d.layouts[l]; });
+    r.push({k:'Layouts',s:lm.length?'bad':'ok',t:lm.length?'Requested but not built: '+lm.join(', ')+'.':'All requested layouts are built.'});
+    r.push({k:'Chart palette',s:dc.length>=6?'ok':'warn',t:dc.length>=6?dc.length+' colors, enough for multi-series charts.':'Only '+dc.length+' colors. Multi-series charts may run out.'});
+    r.push({k:'Same theme on every master',s:d.sameTheme?'ok':'warn',t:d.sameTheme?'Every slide master uses the same fonts and colors.':'Some masters use different fonts or colors. Apply one theme to all masters.'});
+    return r;
+  }
+  var LAB={ok:'Pass',bad:'Must fix',warn:'Suggestion'};
+
+  /* ----- steps ----- */
+  function step1(){
+    var b=S.brief, fl=briefFlags(b);
+    return h('div',{},[ h('div',{class:'card'},[
+      h('h2',{text:'1. The customer request'}),
+      h('p',{class:'sub',text:'A sales colleague sends the branding. Fill in what the customer gave you. The desk writes the brief and shows what is still missing.'}),
+      h('div',{class:'grid'},[
+        field('Customer',null,b,'customer'),
+        h('div',{},[ field('Brand colors','Hex codes, separated by commas',b,'colors'), swatches(b.colors) ]),
+        field('Heading font',null,b,'heading'), field('Body font',null,b,'body'),
+        boxes('Slide layouts to build',LAYOUTS,b.layouts), boxes('Received from the customer',SOURCES,b.sources) ]) ]),
+      h('div',{class:'card'},[ h('h2',{text:'Open points'}),
+        fl.length? h('ul',{class:'list'}, fl.map(function(x){ return h('li',{},[h('span',{class:'chip '+x[0],text:x[0]==='bad'?'Ask now':'Ask'}),h('span',{text:x[1]})]); })) : h('p',{class:'sub',text:'Nothing missing.'}),
+        h('pre',{text:briefText(b)}),
+        h('div',{class:'row'},[ h('button',{class:'btn',type:'button',text:'Template is built, check it',onclick:function(){ S.step=2; render(); }}) ]) ]) ]);
+  }
+  function step2(){
+    var b=S.brief,d=S.del,rs=checks(b,d), bad=rs.filter(function(x){ return x.s==='bad'; }).length, warn=rs.filter(function(x){ return x.s==='warn'; }).length;
+    function pv(t,bg){ var a=validHex(t),c=validHex(bg); return h('span',{class:'pv',style:a&&c?'color:'+a+';background:'+c:'',text:'Sample text'}); }
+    var layouts=h('div',{},[ h('b',{text:'Layouts built in the template',style:'font-size:14px'}), h('div',{class:'checks'}, LAYOUTS.map(function(n){ var c=h('input',{type:'checkbox'}); c.checked=!!d.layouts[n]; c.addEventListener('change',function(){ d.layouts[n]=c.checked?1:0; render(); }); return h('label',{},[c,n]); })) ]);
+    var same=h('div',{},[ h('label',{style:'display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px'},[ (function(){ var c=h('input',{type:'checkbox'}); c.checked=!!d.sameTheme; c.addEventListener('change',function(){ d.sameTheme=c.checked; render(); }); return c; })(),'Every slide master uses the same fonts and colors' ]) ]);
+    return h('div',{},[ h('div',{class:'card'},[
+      h('h2',{text:'2. What is in the finished template'}),
+      h('p',{class:'sub',text:'In real life the checker would read the file. Here you type what you find. The sample has typical mistakes.'}),
+      h('div',{class:'grid'},[
+        h('div',{},[ field('Colors in the template',null,d,'colors'), swatches(d.colors) ]), h('div',{},[ field('Heading font',null,d,'heading','d'), field('Body font',null,d,'body','d') ]),
+        h('div',{},[ field('Body text color',null,d,'bodyText'), field('Slide background',null,d,'bodyBg'), h('div',{class:'pair'},[pv(d.bodyText,d.bodyBg)]) ]),
+        h('div',{},[ field('Title text color',null,d,'titleText'), field('Title slide background',null,d,'titleBg'), h('div',{class:'pair'},[pv(d.titleText,d.titleBg)]) ]),
+        layouts, same ]),
+      h('div',{class:'row'},[ h('button',{class:'btn alt',type:'button',text:'Fix everything to match the brief',onclick:function(){ S.del={colors:b.colors,heading:b.heading,body:b.body,bodyText:'#14213D',bodyBg:'#FFFFFF',titleText:'#FFFFFF',titleBg:hexes(b.colors)[0]||'#0B3D91',layouts:JSON.parse(JSON.stringify(b.layouts)),sameTheme:true}; render(); }}),
+        h('button',{class:'btn alt',type:'button',text:'Reset sample mistakes',onclick:function(){ S.del=DELIV(); render(); }}) ]) ]),
+      h('div',{class:'card'},[ h('h2',{text:'Quality check against the brief'}),
+        h('div',{class:'banner '+(bad?'bad':'ok'),role:'status',text:bad?('Not ready: '+bad+' must fix'+(warn?', '+warn+' suggestion'+(warn>1?'s':''):'')+'.'):('Ready for handover'+(warn?', with '+warn+' suggestion'+(warn>1?'s':'')+' to review.':'.'))}),
+        h('ul',{class:'list'}, rs.map(function(x){ return h('li',{},[h('span',{class:'chip '+x.s,text:LAB[x.s]}),h('span',{},[h('b',{text:x.k+'. '}),x.t])]); })),
+        h('div',{class:'row'},[ h('button',{class:'btn go',type:'button',text:'Go to handover',disabled:bad>0,onclick:function(){ S.step=3; render(); }}), bad?h('span',{class:'note',text:'Handover opens when no "Must fix" is left.'}):null ]) ]) ]);
+  }
+  function step3(){
+    var b=S.brief,d=S.del,rs=checks(b,d), bad=rs.some(function(x){ return x.s==='bad'; });
+    if(bad){ return h('div',{class:'card'},[ h('h2',{text:'3. Handover'}), h('p',{class:'sub',text:'There are still must fix items. Go back to the check.'}), h('div',{class:'row'},[h('button',{class:'btn',type:'button',text:'Back to the check',onclick:function(){ S.step=2; render(); }})]) ]); }
+    var sug=rs.filter(function(x){ return x.s==='warn'; });
+    var note='Handover note: '+b.customer+' template\n\nDelivered: style file and PowerPoint template with '+LAYOUTS.filter(function(l){ return d.layouts[l]; }).join(', ')+' layouts.\nColors: '+hexes(d.colors).join(', ')+'. Fonts: '+d.heading+' (headings), '+d.body+' (body).\nChecked: brand colors, fonts, text contrast, layouts and theme consistency.\n'+(sug.length?'To review with the customer: '+sug.map(function(x){ return x.t; }).join(' ')+'\n':'')+'Deployment: add the style file to the PowerPoint template, as think-cell recommends, so users get the customer design in one step.';
+    return h('div',{},[ h('div',{class:'card'},[ h('h2',{text:'3. Handover'}), h('div',{class:'banner ok',text:'All checks passed. Safe to hand over.'}), h('pre',{text:note}) ]),
+      h('div',{class:'card'},[ h('h2',{text:'Pass on to Product'}), h('p',{class:'sub',text:'The role also collects recurring customer pain points for Product. These come from public reviews, as an example of how I would log them.'}),
+        h('ul',{class:'list'},[ ['Formatting limits and odd results when a deck goes to colleagues without think-cell','G2, 4 reviews'], ['Learning curve before users feel confident','G2, 3 reviews'], ['Slower PowerPoint and Excel with shared files, and links that do not refresh for colleagues','G2, single reviews'], ['Price named as a drawback in a comparison on G2','G2 comparison'] ].map(function(x){ return h('li',{},[h('span',{class:'chip ok',text:x[1]}),h('span',{text:x[0]})]); })) ]),
+      h('div',{class:'row'},[ h('button',{class:'btn alt',type:'button',text:'Start over',onclick:function(){ S={step:1,brief:BRIEF(),del:DELIV()}; render(); }}) ]) ]);
+  }
+
+  function render(){
+    var st=document.getElementById('steps'); st.innerHTML='';
+    ['Customer request','Quality check','Handover'].forEach(function(t,i){ var li=h('li'); var b=h('button',{type:'button','aria-current':(S.step===i+1)?'step':null,onclick:function(){ S.step=i+1; render(); }},[h('b',{text:String(i+1)}),t]); li.appendChild(b); st.appendChild(li); });
+    var v=document.getElementById('view'); v.innerHTML=''; v.appendChild(S.step===1?step1():S.step===2?step2():step3());
+  }
+  render();
+
+  try{
+    var r=checks(BRIEF(),DELIV()), by={}; r.forEach(function(x){ by[x.k]=x; });
+    console.assert(by['Brand colors'].s==='bad','missing color found');
+    console.assert(by['Extra colors'].s==='warn','extra color found');
+    console.assert(by['Heading font'].s==='bad'&&by['Body font'].s==='ok','fonts');
+    console.assert(by['Body text contrast'].s==='bad'&&by['Title slide contrast'].s==='ok','contrast');
+    console.assert(by['Layouts'].s==='bad','layout missing');
+    console.assert(Math.abs(ratio('#000000','#FFFFFF')-21)<0.01,'contrast math');
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
